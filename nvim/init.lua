@@ -24,6 +24,7 @@ vim.opt.rtp:prepend(lazypath)
 require("vim-options")
 
 -- per filetype configs
+-- this can be moved to ~/.config/nvim/filetype.lua
 local indents = {
 	yaml = { sw = 2 },
 	json = { sw = 2 },
@@ -44,6 +45,16 @@ vim.api.nvim_create_autocmd("FileType", {
 		b.tabstop = c.sw
 		b.softtabstop = c.tabs and 0 or c.sw
 	end,
+})
+
+vim.filetype.add({
+  extension = {
+    tpl = "gotmpl",
+  },
+  pattern = {
+    [".*/templates/.*%.tpl"] = "helm",
+    [".*/templates/.*%.ya?ml"] = "helm",
+  },
 })
 
 -- lazy configs
