@@ -1,7 +1,7 @@
 return {
 	"catppuccin/nvim",
 	lazy = false,
-	name = "catppuccin",
+	name = "catppuccin-nvim",
 	priority = 1000,
 	opts = {
 		term_colors = true,
